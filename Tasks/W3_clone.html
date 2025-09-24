@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Tutorial</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top navbar */
+    .navbar {
+      background-color: #303133;
+      color: white;
+      display: flex;
+      padding: 10px 0;
+      justify-content: center;
+      gap: 20px;
+      font-size: 20px;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 10px;
+    }
+
+    .navbar .active {
+      background-color: #04AA6D;
+    }
+
+    /* Layout */
+    .container {
+      display: flex;
+      flex: 1;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 200px;
+      background-color: #f1f1f1;
+      padding-top: 20px;
+    }
+
+    .sidebar h3 {
+      padding-left: 16px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 10px 16px;
+      text-decoration: none;
+      color: black;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #04AA6D;
+      color: white;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .main h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .main .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .main .nav-buttons button {
+      background-color: #04AA6D;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    .highlight-box {
+      background-color: #e0f3e8;
+      padding: 20px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    .highlight-box h2 {
+      margin-bottom: 10px;
+    }
+
+    .highlight-box button {
+      background-color: #04AA6D;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #1d1f21;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+    nav>a:hover{
+            text-decoration: none;
+            background-color: rgb(58, 51, 51);
+            padding: 10px 0px;
+
+        }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <div class="navbar">
+    <a href="#">HTML</a>
+    <a href="#" class="active">CSS</a>
+    <a href="#">JAVASCRIPT</a>
+    <a href="#">SQL</a>
+    <a href="#">PYTHON</a>
+    <a href="#">JAVA</a>
+    <a href="#">PHP</a>
+    <a href="#">C</a>
+    <a href="#">C++</a>
+    <a href="#">C#</a>
+    <a href="#">BOOTSTRAP</a>
+    <a href="#">REACT</a>
+    <a href="#">MYSQL</a>
+    <a href="#">JQUERY</a>
+    <a href="#">EXCEL</a>
+  </div>
+
+  <!-- Page Content -->
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h3>CSS Tutorial</h3>
+      <a href="#"  style="background-color: rgb(14, 101, 14); color: rgb(243, 241, 241);">CSS HOME</a>
+      <a href="#">CSS Introduction</a>
+      <a href="#">CSS Syntax</a>
+      <a href="#">CSS Selectors</a>
+      <a href="#">CSS Comments</a>
+      <a href="#">CSS Colors</a>
+      <a href="#">CSS Backgrounds</a>
+      <a href="#">CSS Borders</a>
+      <a href="#">CSS Margins</a>
+      <a href="#">CSS Padding</a>
+      <a href="#">CSS Box Model</a>
+      <a href="#">CSS Outline</a>
+      <a href="#">CSS Text</a>
+      <a href="#">CSS Fonts</a>
+      <a href="#">CSS Icons</a>
+      <a href="#">CSS Links</a>
+      <a href="#">CSS Lists</a>
+      <a href="#">CSS Tables</a>
+      <a href="#">CSS Display</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      <h1>CSS Tutorial</h1>
+      <div class="nav-buttons">
+        <button>&lt; Home</button>
+        <button>Next &gt;</button>
+      </div>
+
+      <div class="highlight-box">
+        <h2>Learn CSS</h2>
+        <p>CSS is the language we use to style an HTML document.</p>
+        <p>CSS describes how HTML elements should be displayed.</p>
+        <p>This tutorial will teach you CSS from basic to advanced.</p>
+        <button>Start learning CSS now »</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 W3Schools Clone. All rights reserved.
+  </footer>
+
+</body>
+</html>

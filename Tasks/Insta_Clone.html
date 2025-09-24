@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Instagram UI Clone</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #fafafa;
+      transition: background-color 0.3s;
+    }
+
+    /* Basic Layout */
+    .container {
+      display: flex;
+      flex-direction: column;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px;
+      background-color: #fff;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .navbar img {
+      height: 30px;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #000;
+      font-weight: bold;
+      margin: 0 10px;
+    }
+
+    .navbar .dark-mode {
+      cursor: pointer;
+    }
+
+    /* User Profile */
+    .user-profile {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .user-profile img {
+      border-radius: 50%;
+      height: 50px;
+      width: 50px;
+      margin-right: 15px;
+    }
+
+    .user-profile span {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .profile-edit-btn {
+      background-color: #0095f6;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    /* Post Section */
+    .post {
+      background-color: #fff;
+      border-radius: 5px;
+      padding: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .post img {
+      width: 100%;
+      border-radius: 5px;
+    }
+
+    .post-content {
+      margin-top: 10px;
+    }
+
+    .post-content .username {
+      font-weight: bold;
+    }
+
+    .post-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .post-actions span {
+      cursor: pointer;
+    }
+
+    .comments {
+      margin-top: 10px;
+    }
+
+    .comment {
+      display: flex;
+      margin-bottom: 5px;
+    }
+
+    .comment img {
+      border-radius: 50%;
+      height: 30px;
+      width: 30px;
+      margin-right: 10px;
+    }
+
+    .comment-text {
+      font-size: 0.9rem;
+    }
+
+    .comment-input {
+      display: flex;
+      align-items: center;
+      margin-top: 15px;
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+    }
+
+    .comment-input input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      border-radius: 20px;
+      margin-right: 10px;
+      outline: none;
+    }
+
+    .comment-input button {
+      background-color: #0095f6;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    /* Dark Mode */
+    body.dark-mode {
+      background-color: #181818;
+      color: #fff;
+    }
+
+    .dark-mode .navbar {
+      background-color: #2e2e2e;
+    }
+
+    .dark-mode .post {
+      background-color: #2e2e2e;
+      color: #fff;
+    }
+
+    .dark-mode .comment-input {
+      background-color: #3b3b3b;
+    }
+
+    /* Upload Post Section */
+    .upload-post {
+      display: flex;
+      margin-top: 20px;
+    }
+
+    .upload-post input {
+      border: 1px solid #ccc;
+      padding: 10px;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+
+    /* Notifications */
+    .notification {
+      background-color: #fffae5;
+      border: 1px solid #f1d600;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        padding: 10px;
+      }
+
+      .navbar {
+        justify-content: center;
+      }
+
+      .post {
+        padding: 10px;
+      }
+
+      .post img {
+        width: 100%;
+      }
+
+      .comments {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navbar -->
+    <div class="navbar">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram Logo" />
+      <a href="#">Home</a>
+      <a href="#">Search</a>
+      <a href="#">Notifications</a>
+      <a href="#">Profile</a>
+      <span class="dark-mode" onclick="toggleDarkMode()">🌙</span>
+    </div>
+
+    <!-- Notifications -->
+    <div class="notification">You have 3 new notifications!</div>
+
+    <!-- User Profile -->
+    <div class="user-profile">
+      <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Profile Picture" />
+      <span>John Doe</span>
+      <button class="profile-edit-btn" onclick="editProfile()">Edit Profile</button>
+    </div>
+
+    <!-- Post Feed -->
+    <div class="post">
+      <div class="post-header">
+        <div class="user-profile">
+          <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="User Profile Picture" />
+          <span>John Doe</span>
+        </div>
+      </div>
+      <img src="https://via.placeholder.com/600x400" alt="Post Image" />
+      <div class="post-content">
+        <div class="username">John Doe</div>
+        <div class="text">Loving the sunny weather today! #sunnyday #goodvibes</div>
+        <div class="post-actions">
+          <span id="likeBtn1" onclick="toggleLike(1)">❤️ Like</span>
+          <span onclick="toggleFollow(1)">👤 Follow</span>
+        </div>
+      </div>
+
+      <!-- Comments Section -->
+      <div class="comments" id="comments1">
+        <div class="comment">
+          <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="Comment User" />
+          <div class="comment-text"><strong>Jane Smith:</strong> Looks amazing!</div>
+        </div>
+        <div class="comment">
+          <img src="https://randomuser.me/api/portraits/men/77.jpg" alt="Comment User" />
+          <div class="comment-text"><strong>Mark Lee:</strong> I wish I could join you!</div>
+        </div>
+      </div>
+
+      <!-- Comment Input -->
+      <div class="comment-input">
+        <input type="text" placeholder="Add a comment..." onkeyup="addComment(event, 1)" />
+        <button>Post</button>
+      </div>
+    </div>
+
+    <!-- Upload New Post -->
+    <div class="upload-post">
+      <input type="file" id="postImage" accept="image/*" />
+      <button onclick="uploadPost()">Upload New Post</button>
+    </div>
+
+  </div>
+
+  <script>
+    // Dark Mode Toggle
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+    }
+
+    // Like/Unlike button interaction
+    function toggleLike(postId) {
+      const likeBtn = document.getElementById(`likeBtn${postId}`);
+      if (likeBtn.textContent.includes("Like")) {
+        likeBtn.textContent = "❤️ Liked";
+      } else {
+        likeBtn.textContent = "❤️ Like";
+      }
+    }
+
+    // Follow/Unfollow button interaction
+    function toggleFollow(postId) {
+      const followBtn = document.querySelector(`#comments${postId}`).nextElementSibling;
+      if (followBtn.textContent.includes("Follow")) {
+        followBtn.textContent = "👤 Unfollow";
+      } else {
+        followBtn.textContent = "👤 Follow";
+      }
+    }
+
+    // Adding a comment in real-time
+    function addComment(event, postId) {
+      if (event.key === "Enter") {
+        const commentInput = event.target;
+        const commentText = commentInput.value.trim();
+        if (commentText !== "") {
+          const commentSection = document.getElementById(`comments${postId}`);
+          const newComment = document.createElement('div');
+          newComment.classList.add('comment');
+          newComment.innerHTML = `<img src="https://randomuser.me/api/portraits/men/79.jpg" alt="Comment User" />
+                                 
